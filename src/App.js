@@ -1,25 +1,56 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar";
 
-function App() {
+import AddMenu from "./pages/AddMenu";
+import Welcome from "./pages/Welcome";
+
+import CustomerHome from "./pages/CustomerHome";
+import CustomerSignup from "./pages/CustomerSignup";
+import CustomerLogin from "./pages/CustomerLogin";
+import CustomerDashboard from "./pages/CustomerDashboard";
+import FavoritesPage from "./pages/FavoritesPage";
+
+import VendorSignup from "./pages/VendorSignup";
+import VendorLogin from "./pages/VendorLogin";
+import VendorDashboard from "./pages/VendorDashboard";
+import VendorPage from "./pages/VendorPage";
+
+function AppWrapper() {
+  const location = useLocation();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+     
+      {location.pathname !== "/" && <Navbar />}
+
+      <Routes>
+        {/* Welcome */}
+        <Route path="/" element={<Welcome />} />
+
+        {/* Customer */}
+        <Route path="/customer/signup" element={<CustomerSignup />} />
+        <Route path="/customer/login" element={<CustomerLogin />} />
+        <Route path="/customer/dashboard" element={<CustomerDashboard />} />
+        <Route path="/customer/home" element={<CustomerHome />} />
+        <Route path="/customer/favorites" element={<FavoritesPage />} />
+
+        {/* Vendor */}
+        <Route path="/vendor/signup" element={<VendorSignup />} />
+        <Route path="/vendor/login" element={<VendorLogin />} />
+        <Route path="/vendor/dashboard" element={<VendorDashboard />} />
+        <Route path="/vendor/add-menu" element={<AddMenu />} />
+        <Route path="/vendor/:id" element={<VendorPage />} />
+
+ 
+      </Routes>
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <Router>
+      <AppWrapper />
+    </Router>
+  );
+}
